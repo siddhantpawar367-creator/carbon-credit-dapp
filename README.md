@@ -10,7 +10,11 @@
 A carbon credit stands for one tonne of CO₂ avoided or removed. If the same tonne is claimed twice, the climate gains nothing the second time. This smart contract makes a used credit **impossible to use again**.
  
 ---
- 
+
+## 🌐 Live on Sepolia
+
+**Contract:** [`0x298E9270f960318CD238fC44dc678778142a6dc7`](https://sepolia.etherscan.io/address/0x298E9270f960318CD238fC44dc678778142a6dc7#code) (verified)
+
 ## 🔄 The life of a credit
  
 ```mermaid
@@ -73,7 +77,7 @@ Solidity · OpenZeppelin · Hardhat 3 · TypeScript · Mocha · Ethers.js
 - [x] Design
 - [x] Smart contract
 - [x] Tests
-- [ ] Deploy to Sepolia
+- [x] Deploy to Sepolia
 - [ ] Web interface
 - [ ] Marketplace
  
