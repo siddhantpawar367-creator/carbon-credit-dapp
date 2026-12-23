@@ -1,57 +1,82 @@
-# Sample Hardhat 3 Project (`mocha` and `ethers`)
-
-This project showcases a Hardhat 3 project using `mocha` for tests and the `ethers` library for Ethereum interactions.
-
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
-
-## Project Overview
-
-This example project includes:
-
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
-
-## Usage
-
-### Running Tests
-
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
+# 🌱 Carbon Credit Ledger
+ 
+### One tonne. One claim. Then it's gone.
+ 
+![Solidity](https://img.shields.io/badge/Solidity-0.8-363636?logo=solidity)
+![Hardhat](https://img.shields.io/badge/Hardhat-3-yellow)
+![Tests](https://img.shields.io/badge/tests-11%20passing-brightgreen)
+![Token](https://img.shields.io/badge/token-ERC--1155-blue)
+ 
+A carbon credit stands for one tonne of CO₂ avoided or removed. If the same tonne is claimed twice, the climate gains nothing the second time. This smart contract makes a used credit **impossible to use again**.
+ 
+---
+ 
+## 🔄 The life of a credit
+ 
+```mermaid
+flowchart LR
+    A[🌞 Climate project] -->|Issuer mints| B[🪙 Credit issued]
+    B -->|Transfer| C[🤝 New owner]
+    C -->|Transfer| C
+    B -->|Retire| D[🔥 Burned forever]
+    C -->|Retire| D
+    D --> E[📜 Certificate on-chain]
 ```
-
-You can also selectively run the Solidity or `mocha` tests:
-
-```shell
-npx hardhat test solidity
+ 
+## 🎭 Who does what
+ 
+| Role | Can do |
+|---|---|
+| 🛡️ **Admin** | Grant or remove the issuer role |
+| ✅ **Issuer** | Mint new credit batches |
+| 👛 **Holder** | Transfer or retire their own credits |
+| 🔍 **Anyone** | Verify every batch and retirement |
+ 
+## 🧬 What each batch remembers
+ 
+`projectId` · `methodology` · `region` · `vintageYear` · `verifier`
+ 
+Each batch has its own ID, so a 2026 solar credit never mixes with a 2025 wind credit.
+ 
+## ⚙️ Core functions
+ 
+| Function | What happens |
+|---|---|
+| `mint()` | Creates a batch and records its details |
+| `safeTransferFrom()` | Moves credits between wallets |
+| `retire()` | Burns credits, records the amount and emits `CreditRetired` with a reason and timestamp |
+ 
+## 🧪 Proven by tests
+ 
+- 🚫 Strangers cannot mint
+- 🚫 Empty batches are rejected
+- 🚫 You cannot retire what you don't own
+- 🚫 Non-existent batches cannot be retired
+- 🔒 **Retired credits can never be transferred again**
+ 
+## 🚀 Run it yourself
+ 
+```bash
+git clone https://github.com/siddhantpawar367-creator/carbon-credit-dapp.git
+cd carbon-credit-dapp
+npm install --legacy-peer-deps
+npx hardhat build
 npx hardhat test mocha
 ```
-
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+ 
+## 🧱 Built with
+ 
+Solidity · OpenZeppelin · Hardhat 3 · TypeScript · Mocha · Ethers.js
+ 
+## 🗺️ Roadmap
+ 
+- [x] Design
+- [x] Smart contract
+- [x] Tests
+- [ ] Deploy to Sepolia
+- [ ] Web interface
+- [ ] Marketplace
+ 
+## ⚠️ Honest limitations
+ 
+This is a learning project and has not been audited. The issuer is simulated, with no connection to a real registry such as Verra. The chain can stop an on-chain credit being reused, but it cannot prove that the real-world emission reduction happened.
