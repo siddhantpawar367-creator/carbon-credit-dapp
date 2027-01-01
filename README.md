@@ -11,6 +11,12 @@ A carbon credit stands for one tonne of CO₂ avoided or removed. If the same to
  
 ---
 
+## 🚀 Live demo
+
+**[carbon-credit-dapp-psi.vercel.app](https://carbon-credit-dapp-psi.vercel.app/)**
+
+Browse credits without a wallet. To transfer or retire, connect MetaMask on Sepolia. Minting is limited to authorised issuers.
+
 ## 🌐 Live on Sepolia
 
 **Contract:** [`0x298E9270f960318CD238fC44dc678778142a6dc7`](https://sepolia.etherscan.io/address/0x298E9270f960318CD238fC44dc678778142a6dc7#code) (verified)
@@ -78,7 +84,7 @@ Solidity · OpenZeppelin · Hardhat 3 · TypeScript · Mocha · Ethers.js
 - [x] Smart contract
 - [x] Tests
 - [x] Deploy to Sepolia
-- [ ] Web interface
+- [x] Web interface
 - [ ] Marketplace
  
 ## ⚠️ Honest limitations
